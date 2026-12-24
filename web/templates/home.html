@@ -1,0 +1,8 @@
+{{define "page"}}{{template "pubtop" .}}<section class="wrap hero"><h1>Voice commands you can write down</h1><div><p class="lead">Describe what people may say. Parley answers with an intent and its slots, on your own server, the same way every time.</p><p class="row"><a class="btn" href="/register">Write a grammar</a><a class="btn ghost" href="{{.Brand.Repo}}">Read the source</a></p></div></section>
+<section class="wrap flow"><div><small>You write</small><pre><b>[SetLight]</b>
+(turn | switch) (on | off)<i>{state}</i>
+  the ($rooms)<i>{room}</i> light[s]</pre></div><div><small>Somebody says</small><p class="heard">Switch <mark>off</mark> the <mark>living room</mark> lights</p></div><div><small>Your service gets</small><pre>{"intent": "<b>SetLight</b>",
+ "slots": {"state": "<i>off</i>",
+           "room": "<i>lounge</i>"}}</pre></div></section>
+<div class="wrap"><img class="shot" src="/static/shot.jpg" alt="The grammar editor with checks, intents and versions" width="1400" height="875"></div>
+<section class="wrap"><h2>What it does</h2><div class="feats">{{range .Brand.Features}}<section><h3>{{.Title}}</h3><p>{{.Text}}</p></section>{{end}}</div></section><section class="wrap"><h2>Plans</h2>{{template "plans" .}}</section>{{template "pubend" .}}{{end}}
