@@ -31,7 +31,9 @@ var Brand = platform.Brand{
 	Nav: []platform.NavItem{
 		{Href: "/app/grammars", Label: "Grammars", Icon: "code", Min: "viewer"}, {Href: "/app/wordlists", Label: "Word lists", Icon: "list", Min: "viewer"}, {Href: "/app/sentences", Label: "Test sentences", Icon: "check", Min: "viewer"}, {Href: "/app/handlers", Label: "Handlers", Icon: "bolt", Min: "viewer"}, {Href: "/app/commands", Label: "Commands", Icon: "chat", Min: "viewer"},
 	},
-	Metrics:   map[string]string{"commands": "commands"},
+	Metrics: map[string]string{"commands": "commands"},
+	Post: platform.Post{Title: "A small grammar is a good grammar", Summary: "Voice commands work best when you can read them all.",
+		Body: "It is easy to write a rule that accepts almost everything. It is hard to live with it, because it also accepts the television.\n\nWrite down the sentences you really want, group them by what they do and stop there. Use optional words for politeness and lists for rooms and things. When two rules could match the same sentence, change one of them now and not on the day it goes wrong.\n\nParley checks the file before you publish it, and test sentences show whether yesterday's commands still work today."},
 	About:     []string{"A parley is a talk with clear terms. Voice commands deserve the same.", "Parley is for people who want to know exactly what their assistant understands, and why."},
 	DocsIntro: "Write a grammar, send text and receive intents.",
 }
