@@ -9,6 +9,9 @@ import (
 	"time"
 )
 
+// idleFor is how long an unused connection stays open.
+var idleFor = 30 * time.Second
+
 // Client returns an HTTP client that refuses private addresses unless allowed.
 func Client(allowPrivate bool, timeout time.Duration) *http.Client {
 	d := &net.Dialer{Timeout: 10 * time.Second}
@@ -24,7 +27,7 @@ func Client(allowPrivate bool, timeout time.Duration) *http.Client {
 			return nil
 		}
 	}
-	return &http.Client{Timeout: timeout, Transport: &http.Transport{DialContext: d.DialContext, TLSHandshakeTimeout: 10 * time.Second, ForceAttemptHTTP2: true}}
+	return &http.Client{Timeout: timeout, Transport: &http.Transport{DialContext: d.DialContext, TLSHandshakeTimeout: 10 * time.Second, ForceAttemptHTTP2: true, IdleConnTimeout: idleFor}}
 }
 
 func publicIP(ip net.IP) bool {
